@@ -14,7 +14,7 @@ Change it, press ⌘ Enter, and the galaxy obeys the new law about 65 millisecon
 
 With a language model, you do not even need the Java. Type a wish, such as "make gravity beat like a heart", and the model writes the method into the editor, letter by letter. Then the galaxy obeys. The model runs in the same Java process, on the same GPU, and nothing leaves your computer. See [Wishes](#wishes).
 
-![A wish, the Java that the model wrote for it, and the galaxy under that law](media/wish.jpg)
+![The wish for a huge black hole, and the Java that the model wrote for it](media/wish.jpg)
 
 Then press **Send a galaxy**. 400,000 more stars fall in from the side. The two swing around each other, pull long tails out of each other, come back, and are almost one galaxy after two minutes. Nothing of that is scripted: it is what your method does to the stars. You can change it in the middle.
 
@@ -35,7 +35,7 @@ git clone https://github.com/kotselidis/edit-the-universe && cd edit-the-univers
 jbang universe
 ```
 
-Then open http://localhost:8120. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install. `./run.sh` builds with Maven instead, and runs the tests.
+When it is ready, the terminal says so: open http://localhost:8120. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install. `./run.sh` builds with Maven instead, and runs the tests.
 
 `PORT` changes the port, `STARS` the number of stars in both galaxies (1,200,000), and `GPU_MEMORY` how much memory the GPU may use at most (20GB; without wishes it needs far less). `MODEL` is the file for [wishes](#wishes), which you can also choose in the page.
 
@@ -55,6 +55,8 @@ To load it right at the start, set `MODEL`, or put the line `MODEL=/path/to/the/
 ```bash
 MODEL=~/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf jbang universe
 ```
+
+![The page asks for a model, and says which one is recommended](media/model.jpg)
 
 Some wishes to begin with, which the page also offers as buttons:
 

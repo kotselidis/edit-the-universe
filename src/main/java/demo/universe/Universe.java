@@ -41,6 +41,8 @@ public class Universe {
     private record World(String text, Law law, TornadoExecutionPlan plan) {
     }
 
+    @ConfigProperty(name = "quarkus.http.port")
+    int port;
     @ConfigProperty(name = "universe.stars")
     int count;
 
@@ -90,6 +92,7 @@ public class Universe {
                 }
                 ready = true;
                 LOG.infof("Ready in %.1f s: %,d stars", (System.nanoTime() - begin) / 1e9, count);
+                System.out.printf("%nOpen http://localhost:%d in your browser%n%n", port);
             } catch (Throwable t) {
                 problem = String.valueOf(t.getMessage());
                 LOG.error("The universe did not start", t);

@@ -85,7 +85,7 @@ public class SkySocket {
         } else if (wish.model != null) {
             wisher.use(wish.model);
         } else if (wish.look != null) {
-            from.sendBinaryAndAwait(Buffer.buffer(universe.frame(wish.look)));
+            show(from, Buffer.buffer(universe.frame(wish.look)));
         } else {
             Thread.ofVirtual().start(() -> change(wish, from)); // the pictures go on meanwhile
         }
@@ -126,6 +126,14 @@ public class SkySocket {
             } catch (RuntimeException e) { // the page left just now
                 LOG.debug("Nobody is there", e);
             }
+        }
+    }
+
+    private static void show(WebSocketConnection to, Buffer picture) {
+        try {
+            to.sendBinaryAndAwait(picture);
+        } catch (RuntimeException e) { // the page left just now
+            LOG.debug("Nobody is there", e);
         }
     }
 }
