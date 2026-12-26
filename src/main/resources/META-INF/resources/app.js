@@ -50,7 +50,8 @@ function show(bytes) {
 let started = false, second = false, doing = null, wishes = 'NONE', empty = false
 function hear(news) {
   stars = news.stars
-  if (news.wishes !== wishes) { wishes = news.wishes; lock() }
+  const turned = news.wishes !== wishes
+  if (turned) { wishes = news.wishes; lock() }
   if (news.piece != null) { // the language model writes
     if (doing !== 'wish') return
     if (empty) { code.value = ''; empty = false; say('Writing a law of physics') }
@@ -62,7 +63,8 @@ function hear(news) {
     else { say('Making stars'); setTimeout(ask, 300) }
     return
   }
-  if (!started) { started = true; second = news.coming; news.coming = false; if (second) wanted.distance = 50; say('This Java method holds the galaxy together. Change it.') }
+  if (!started) { started = true; second = news.coming; news.coming = false; if (second) wanted.distance = 50; say('This Java method holds the galaxy together. Change it.'); lock() }
+  if (turned && wishes === 'FAILED') say(`The model did not start: ${news.trouble}.`, true)
   const over = news.law || news.millis || news.broken || news.coming // or it only says how the language model is
   if (news.law && (!code.value || doing)) { code.value = news.law; paint() }
   if (!over) return
@@ -82,9 +84,12 @@ function lock() {
   for (const b of ['change', 'again']) $(b).disabled = doing !== null
   $('collide').disabled = doing !== null || second
   code.readOnly = doing === 'wish'
-  $('wishes').hidden = wishes === 'NONE'
+  $('models').hidden = !started || wishes === 'LOADING' || wishes === 'READY'
+  $('wishes').hidden = !$('models').hidden || wishes === 'NONE'
+  $('samples').hidden = wishes !== 'READY'
+  for (const b of $('samples').children) b.disabled = doing !== null
   $('wish').disabled = wishes !== 'READY' || doing !== null
-  $('wish').placeholder = { LOADING: 'The language model is waking up', FAILED: 'The language model did not start. The terminal says why.' }[wishes] ?? 'Make a wish: tear the galaxy into rings'
+  $('wish').placeholder = wishes === 'LOADING' ? 'The language model is waking up' : 'Make a wish: tear the galaxy into rings'
   $('grant').disabled = doing === 'wish' ? false : wishes !== 'READY' || doing !== null
   $('grant').textContent = doing === 'wish' ? 'Stop' : 'Make it so'
 }
@@ -101,6 +106,18 @@ $('wishes').onsubmit = e => {
   const wish = $('wish').value.trim()
   if (!wish || wishes !== 'READY') return
   empty = true; send({ wish }); if (doing === 'wish') say('Reading your wish')
+}
+for (const wish of ['Make gravity beat like a heart', 'Tear the galaxy into rings', 'Put a huge black hole in the middle', 'Push everything apart', 'Turn gravity off far away from the middle']) {
+  const b = document.createElement('button'); b.textContent = wish
+  b.onclick = () => { $('wish').value = wish; $('wishes').requestSubmit() }
+  $('samples').append(b)
+}
+$('model').value = localStorage.getItem('model') ?? ''
+$('models').onsubmit = e => {
+  e.preventDefault()
+  const model = $('model').value.trim()
+  if (!model || socket.readyState !== WebSocket.OPEN) return
+  localStorage.setItem('model', model); say(''); socket.send(JSON.stringify({ model }))
 }
 const change = () => send({ law: code.value })
 $('change').onclick = change

@@ -22,16 +22,16 @@ public class SkySocket {
     private static final int MOVED = 4000; // tells the older page not to come back by itself
     private static final Logger LOG = Logger.getLogger("Universe");
 
-    /** One of them: a look, which asks for a picture; a law; a wish for one; the wish to begin again; a second galaxy; or to stop writing. */
-    public record Wish(Universe.Look look, String law, String wish, Boolean again, Boolean collide, Boolean stop) {
+    /** One of them: a look, which asks for a picture; a law; a wish for one; the wish to begin again; a second galaxy; to stop writing; or the file of a language model. */
+    public record Wish(Universe.Look look, String law, String wish, Boolean again, Boolean collide, Boolean stop, String model) {
     }
 
     /**
      * @param ready false while the kernels are compiled @param law the text in force @param millis what a change took @param broken why there was none
      * @param coming the second galaxy is here @param piece the next letters of a law that is being written @param retry why the model has to write it again
-     * @param wishes whether there is a language model
+     * @param wishes whether there is a language model @param trouble why the last one did not start
      */
-    public record News(boolean ready, int stars, String problem, String law, Double millis, String broken, boolean coming, String piece, String retry, Wisher.State wishes) {
+    public record News(boolean ready, int stars, String problem, String law, Double millis, String broken, boolean coming, String piece, String retry, Wisher.State wishes, String trouble) {
     }
 
     @Inject
@@ -82,6 +82,8 @@ public class SkySocket {
             send(from, news(null, null, null, false, null, null));
         } else if (wish.stop != null) {
             wisher.stop();
+        } else if (wish.model != null) {
+            wisher.use(wish.model);
         } else if (wish.look != null) {
             from.sendBinaryAndAwait(Buffer.buffer(universe.frame(wish.look)));
         } else {
@@ -114,7 +116,7 @@ public class SkySocket {
     }
 
     private News news(String law, Double millis, String broken, boolean coming, String piece, String retry) {
-        return new News(universe.ready(), universe.count(), universe.problem(), law, millis, broken, coming, piece, retry, wisher.state());
+        return new News(universe.ready(), universe.count(), universe.problem(), law, millis, broken, coming, piece, retry, wisher.state(), wisher.problem());
     }
 
     private void send(WebSocketConnection to, News news) {

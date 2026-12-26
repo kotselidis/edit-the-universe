@@ -14,6 +14,12 @@
     <input id="wish" type="text" maxlength="200" autocomplete="off" aria-label="Your wish for the universe">
     <button id="grant" class="main">Make it so</button>
   </form>
+  <div id="samples" role="group" aria-label="Wishes to try" hidden></div>
+  <form id="models" hidden>
+    <p>Want to change the laws in plain words? Download a language model, then say where it is.</p>
+    <p><b>Recommended:</b> <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS" target="_blank" rel="noopener">Qwen4 35B-A3B, IQ4_XS</a>. 32 GB in two files; keep them in one folder and point to the first. Tested on a Mac with 48 GB of memory.<br><b>For smaller computers:</b> <a href="https://huggingface.co/unsloth/Qwen3-4B-GGUF/blob/main/Qwen3-4B-Q4_K_M.gguf" target="_blank" rel="noopener">Qwen3 4B, Q4_K_M</a>. 2.5 GB, and wrong a little more often.</p>
+    <div><input id="model" type="text" required autocomplete="off" spellcheck="false" placeholder="/path/to/the/model.gguf" aria-label="Path of the model, a GGUF file on this computer"><button>Use this model</button></div>
+  </form>
   <div class="code">
     <pre id="colors" aria-hidden="true"></pre>
     <textarea id="law" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The laws of physics, in Java"></textarea>

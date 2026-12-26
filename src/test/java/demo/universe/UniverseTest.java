@@ -144,6 +144,13 @@ class UniverseTest {
         assertEquals(0.2f, new Law(Wisher.clean(said)).blackHole);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"/a b/c.gguf", " /a b/c.gguf ", "'/a b/c.gguf'", "\"/a b/c.gguf\"", "/a\\ b/c.gguf"})
+    void findsAModelHoweverItsPathWasPasted(String text) {
+        assertEquals("/a b/c.gguf", Wisher.path(text).toString());
+        assertEquals(System.getProperty("user.home") + "/c.gguf", Wisher.path("~/c.gguf").toString());
+    }
+
     @Test
     void onlyOurPageGetsIn() {
         assertTrue(Door.ours("http://localhost:8120", 8120));

@@ -28,7 +28,7 @@ import org.jboss.logging.Logger;
 @ApplicationScoped
 public class Wisher {
 
-    /** NONE: started without a model. */
+    /** NONE: nobody has pointed to a model yet. */
     enum State {
         NONE, LOADING, READY, FAILED
     }
@@ -82,13 +82,22 @@ public class Wisher {
     private String mine = ""; // the last law that the model knows about
     private volatile CancellationToken stop = new CancellationToken();
     private volatile State state = State.NONE;
+    private volatile String problem;
     private volatile Runnable listener = () -> { };
 
     void start(@Observes StartupEvent event) {
-        if (file.isEmpty() || file.get().isBlank()) {
+        if (file.isPresent() && !file.get().isBlank()) {
+            use(file.get());
+        }
+    }
+
+    /** Loads a model, unless there is one already. {@link #listen} tells how it went. @param file a GGUF file on this computer */
+    synchronized void use(String file) {
+        if (state == State.LOADING || state == State.READY) {
             return;
         }
-        state = State.LOADING;
+        problem = null;
+        become(State.LOADING);
         thread.submit(() -> {
             try {
                 while (!universe.ready()) { // one after the other: the stars are what people came for
@@ -98,7 +107,10 @@ public class Wisher {
                     Thread.sleep(50);
                 }
                 long begin = System.nanoTime();
-                Path path = Path.of(file.get().strip().replaceFirst("^~(?=/)", System.getProperty("user.home")));
+                Path path = path(file);
+                if (Files.isDirectory(path)) {
+                    throw new IllegalArgumentException(path + " is a folder. Take the .gguf file in it");
+                }
                 if (!Files.isRegularFile(path)) {
                     throw new IllegalArgumentException("there is no file " + path);
                 }
@@ -108,9 +120,16 @@ public class Wisher {
             } catch (Throwable t) {
                 LOG.errorf("No wishes: %s", t.getMessage());
                 LOG.debug("The model did not start", t);
+                shut();
+                problem = t.getMessage() == null ? t.toString() : t.getMessage();
                 become(State.FAILED);
             }
         });
+    }
+
+    /** People paste paths with quotes around them, or the way a terminal writes them. */
+    static Path path(String text) {
+        return Path.of(text.strip().replaceAll("^(['\"])(.*)\\1$", "$2").replace("\\ ", " ").replaceFirst("^~(?=/)", System.getProperty("user.home")));
     }
 
     private void open(Path path) throws Exception {
@@ -144,6 +163,11 @@ public class Wisher {
 
     State state() {
         return state;
+    }
+
+    /** Why the last model did not start, or null. */
+    String problem() {
+        return problem;
     }
 
     /** @param listener is told when {@link #state()} is another one */
@@ -243,15 +267,19 @@ public class Wisher {
 
     void close(@Observes ShutdownEvent event) throws Exception {
         stop.cancel();
-        thread.submit(() -> {
-            if (talk != null) {
-                talk.close();
-            }
-            if (model != null) {
-                model.close();
-            }
-        });
+        thread.submit(this::shut);
         thread.shutdown();
         thread.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS);
+    }
+
+    private void shut() {
+        if (talk != null) {
+            talk.close();
+            talk = null;
+        }
+        if (model != null) {
+            model.close();
+            model = null;
+        }
     }
 }

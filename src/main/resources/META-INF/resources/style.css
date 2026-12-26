@@ -6,6 +6,12 @@ body { background: #000; color: var(--text); font: 16px/1.45 system-ui, sans-ser
 #sky:active { cursor: grabbing; }
 #panel { position: fixed; left: 28px; bottom: 28px; width: min(660px, calc(100vw - 56px)); }
 #wishes { display: flex; gap: 10px; margin-bottom: 12px; }
+#models { margin-bottom: 12px; padding: 12px 16px 14px; background: rgb(8 11 18 / .72); border: 1px solid rgb(255 255 255 / .1); border-radius: 10px; backdrop-filter: blur(10px); }
+#samples { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; } #samples button { font-size: 14px; padding: 6px 10px; }
+#models p { margin-bottom: 10px; } #models a { color: var(--sun); } #models a:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+#models div { display: flex; gap: 10px; }
+#model { flex: 1; min-width: 0; font: 15px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); background: rgb(0 0 0 / .4); border: 1px solid rgb(255 255 255 / .18); border-radius: 8px; padding: 10px 12px; outline: none; }
+#model:focus { border-color: var(--sun); } #model::placeholder { color: var(--quiet); }
 #wish { flex: 1; min-width: 0; font: inherit; font-size: 19px; color: var(--text); background: rgb(8 11 18 / .72); border: 1px solid rgb(255 255 255 / .18); border-radius: 10px; padding: 12px 16px; outline: none; backdrop-filter: blur(10px); }
 #wish:focus { border-color: var(--sun); }
 #wish::placeholder { color: var(--quiet); }
@@ -36,3 +42,4 @@ body.bare #hide { opacity: 0; }
 body.bare #hide:hover, body.bare #hide:focus-visible { opacity: .8; }
 @media (max-width: 1000px) { #count { bottom: auto; top: 32px; right: auto; left: 28px; } }
 @media (max-width: 760px) { .code { font-size: 15px; } #panel { left: 14px; bottom: 14px; width: calc(100vw - 28px); } .code pre { min-height: 250px; } }
+@media (max-height: 800px) { .code { font-size: 15px; } .code pre { min-height: 200px; padding: 12px 16px; } .code textarea { padding: 12px 16px; } #models { font-size: 14px; } #said { font-size: 16px; } }

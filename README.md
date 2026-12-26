@@ -37,21 +37,34 @@ jbang universe
 
 Then open http://localhost:8120. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install. `./run.sh` builds with Maven instead, and runs the tests.
 
-`PORT` changes the port, `STARS` the number of stars in both galaxies (1,200,000), and `GPU_MEMORY` how much memory the GPU may use at most (20GB; without wishes it needs far less). `MODEL` is the file for [wishes](#wishes).
+`PORT` changes the port, `STARS` the number of stars in both galaxies (1,200,000), and `GPU_MEMORY` how much memory the GPU may use at most (20GB; without wishes it needs far less). `MODEL` is the file for [wishes](#wishes), which you can also choose in the page.
 
 It has only been run on an Apple M4 Pro, through Metal. The CUDA driver for Linux and NVIDIA is included and not tested.
 
 ## Wishes
 
-[jitLLM](https://github.com/beehive-lab/jitllm) runs the model. It takes a GGUF file that you have already downloaded:
+[jitLLM](https://github.com/beehive-lab/jitllm) runs the model. The demo does not download one, so get a GGUF file first:
+
+- **Recommended:** [Qwen4 35B-A3B, IQ4_XS](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS), 32 GB in two files. Keep both in one folder. It has been tested on a Mac with 48 GB of memory.
+- **For smaller computers:** [Qwen3 4B, Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-GGUF/blob/main/Qwen3-4B-Q4_K_M.gguf), 2.5 GB.
+
+Then start the demo, paste the path of the file into the page (of the first one, if there are two), and press **Use this model**. The browser remembers the path for the next time. Without a model, everything else works.
+
+To load it right at the start, set `MODEL`, or put the line `MODEL=/path/to/the/file.gguf` into a file named `.env` in the folder where you start it:
 
 ```bash
 MODEL=~/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf jbang universe
 ```
 
-Or put the line `MODEL=/path/to/the/file.gguf` into a file named `.env` in the folder where you start it. Without a model there is no wish box, and everything else works.
+Some wishes to begin with, which the page also offers as buttons:
 
-The stars come first; the model is ready about 16 seconds later. It remembers the conversation, so "twice as fast" or "the same, but with a black hole" work, and it sees what you typed yourself. If its law does not compile, it hears why and tries again, three times at most. After about 60 wishes it starts a new conversation, which takes some 25 seconds.
+- Make gravity beat like a heart
+- Tear the galaxy into rings
+- Put a huge black hole in the middle
+- Push everything apart
+- Turn gravity off far away from the middle
+
+The model needs about half a minute to get ready. It remembers the conversation, so "twice as fast" or "the same, but with a black hole" work, and it sees what you typed yourself. If its law does not compile, it hears why and tries again, three times at most. After about 60 wishes it starts a new conversation, which takes some 25 seconds.
 
 Wishes were judged by measuring the law or the stars, not by looking. The first number is for wishes that the instructions were not tuned on:
 
