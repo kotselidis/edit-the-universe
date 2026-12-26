@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "universe": {
+      "script-ref": "EditTheUniverse.java",
+      "description": "Change the law of gravity in Java while galaxies of a million stars run on the GPU. Quarkus, TornadoVM"
+    }
+  },
+  "templates": {}
+}

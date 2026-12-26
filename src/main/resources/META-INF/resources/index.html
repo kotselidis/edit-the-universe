@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit the Universe</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" width="1280" height="720" aria-label="A galaxy. Drag to look around, scroll to come closer."></canvas>
+<section id="panel" aria-label="The laws of physics">
+  <form id="wishes" hidden>
+    <input id="wish" type="text" maxlength="200" autocomplete="off" aria-label="Your wish for the universe">
+    <button id="grant" class="main">Make it so</button>
+  </form>
+  <div class="code">
+    <pre id="colors" aria-hidden="true"></pre>
+    <textarea id="law" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The laws of physics, in Java"></textarea>
+  </div>
+  <p id="said" role="status"></p>
+  <div class="buttons">
+    <button id="change" class="main">Change the universe <kbd></kbd></button>
+    <button id="collide">Send a galaxy</button>
+    <button id="again">Begin again</button>
+    <button id="camera" aria-pressed="false">Put me behind it</button>
+  </div>
+</section>
+<p id="count"></p>
+<button id="hide" aria-label="Hide the code">Hide the code</button>
+<script type="module" src="app.js"></script>
+</body>
+</html>
