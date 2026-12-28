@@ -37,6 +37,8 @@ jbang universe
 
 When it is ready, the terminal says so: open http://localhost:8120. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install. `./run.sh` builds with Maven instead, and runs the tests.
 
+To end it, close the page: a few seconds later the server stops too. Ctrl+C in the terminal works as well, and `KEEP=true` keeps the server running without a page.
+
 `PORT` changes the port, `STARS` the number of stars in both galaxies (1,200,000), and `GPU_MEMORY` how much memory the GPU may use at most (20GB; without wishes it needs far less). `MODEL` is the file for [wishes](#wishes), which you can also choose in the page.
 
 It has only been run on an Apple M4 Pro, through Metal. The CUDA driver for Linux and NVIDIA is included and not tested.

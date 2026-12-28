@@ -13,6 +13,8 @@
 //SOURCES src/main/java/demo/universe/Eye.java
 //SOURCES src/main/java/demo/universe/Galaxy.java
 //SOURCES src/main/java/demo/universe/Law.java
+//SOURCES src/main/java/demo/universe/HereSocket.java
+//SOURCES src/main/java/demo/universe/Leave.java
 //SOURCES src/main/java/demo/universe/Main.java
 //SOURCES src/main/java/demo/universe/SkySocket.java
 //SOURCES src/main/java/demo/universe/Universe.java
@@ -22,4 +24,4 @@
 //FILES META-INF/resources/style.css=src/main/resources/META-INF/resources/style.css
 //FILES application.properties=src/main/resources/application.properties
 //COMPILE_OPTIONS -parameters
-//RUNTIME_OPTIONS --add-modules jdk.incubator.vector --enable-native-access=ALL-UNNAMED -XX:MaxDirectMemorySize=8g
+//RUNTIME_OPTIONS --add-modules jdk.incubator.vector --enable-native-access=ALL-UNNAMED -XX:MaxDirectMemorySize=8g --add-opens java.base/java.lang=ALL-UNNAMED
